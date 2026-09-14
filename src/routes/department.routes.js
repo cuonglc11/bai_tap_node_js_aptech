@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const c = require('../controllers/department.controller');
+const auth = require('../middlewares/auth.middleware');
+const role = require('../middlewares/role.middleware');
+router.use(auth);
+router.get('/', role('admin','hr','staff'), c.getAll);
+router.post('/', role('admin','hr'), c.create);
+router.put('/:id', role('admin','hr'), c.update);
+router.delete('/:id', role('admin'), c.remove);
+module.exports = router;

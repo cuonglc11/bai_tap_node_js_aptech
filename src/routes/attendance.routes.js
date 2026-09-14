@@ -1,0 +1,12 @@
+const express = require('express');
+const router = express.Router();
+const c = require('../controllers/attendance.controller');
+const auth = require('../middlewares/auth.middleware');
+const role = require('../middlewares/role.middleware');
+router.use(auth);
+router.post('/check-in', role('admin','hr','staff'), c.checkIn);
+router.post('/check-out', role('admin','hr','staff'), c.checkOut);
+router.get('/', role('admin','hr'), c.getAll);
+router.get('/me', role('admin','hr','staff'), c.getMe);
+router.get('/employee/:employeeId', role('admin','hr'), c.getByEmp);
+module.exports = router;

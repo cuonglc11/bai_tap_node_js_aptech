@@ -1,0 +1,13 @@
+const express = require('express');
+const router = express.Router();
+const c = require('../controllers/leave.controller');
+const auth = require('../middlewares/auth.middleware');
+const role = require('../middlewares/role.middleware');
+router.use(auth);
+router.post('/', role('admin','hr','staff'), c.create);
+router.get('/', role('admin','hr'), c.getAll);
+router.get('/me', role('admin','hr','staff'), c.getMe);
+router.get('/:id', role('admin','hr','staff'), c.getById);
+router.patch('/:id/approve', role('admin','hr'), c.approve);
+router.patch('/:id/reject', role('admin','hr'), c.reject);
+module.exports = router;

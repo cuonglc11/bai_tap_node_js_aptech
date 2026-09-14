@@ -1,0 +1,17 @@
+const express = require('express');
+const cors = require('cors');
+const morgan = require('morgan');
+const db = require('./config/db');
+const app = express();
+db();
+app.use(cors());
+app.use(morgan('dev'));
+app.use(express.json());
+app.use('/api/auth', require('./routes/auth.routes'));
+app.use('/api/employees', require('./routes/employee.routes'));
+app.use('/api/attendances', require('./routes/attendance.routes'));
+app.use('/api/leaves', require('./routes/leave.routes'));
+app.use('/api/departments', require('./routes/department.routes'));
+app.use('/api/positions', require('./routes/position.routes'));
+app.use((req, res) => res.status(404).json({message: "Not found"}));
+module.exports = app;
